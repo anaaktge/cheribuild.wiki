@@ -15,5 +15,8 @@ I assume you are reasonably technical, interested in security, software, and/or 
 
 If you feel you are not quite at that level, it is certainly still possible for you to contribute.  Despite its decade of history, CHERI remains a young project and so has room for everything from documentation through small prototypes of novel system features through porting applications or even entire operating systems.  Please do not look down on or underestimate the value of noncode contributions. Tests and documentation are always in need of more attention and are often more valuable than new feature contributions over a project lifetime. Tutorials would also be extremely helpful at this juncture. 
 
+## Acknowledgements
+I would like to thank the CHERI team for their patience and support.  In particular, Dr. Robert Watson & Dr. Alex Richardson deserve extra thanks. Dr. Wes Filardo deserves a medal.  
+
 ### Origin Note
 The first version of this appeared [on Allison Naaktgeboren's page](https://www.allisonnaaktgeboren.com/planting-your-cheri-tree-advice-for-getting-started-with-cheri-cheribsd/). Blogs do not make good long term homes for documentation, however it was a start ;). 
