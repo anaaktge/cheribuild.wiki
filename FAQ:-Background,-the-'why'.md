@@ -24,20 +24,20 @@ CheriBSD is a CHERI-enabled adaptation of the FreeBSD operating system.  CheriBS
 
 CheriBSD is not the same thing as cheriOS. CheriBSD is a CHERI-fied version of FreeBSD, which was designed long before CHERI, and whose internals may not all be able to benefit from all of CHERI’s features. For example, employing CHERI memory safety seems to work well with the UNIX design and implementation, but using CHERI-based compartmentalization requires greater rethinking of OS software abstractions.  In contrast, CheriOS is a new microkernel built from scratch with CHERI capability hardware in mind. I have not worked with it, however it’s a very intriguing design space. If that interests you, please see the [CheriOS github](https://github.com/CTSRD-CHERI/cherios) page and reach out on the dedicated channel on the CHERI CPU slack.
 
-## here can I find out more?
+### Where can I find out more?
 
-In the immortal words of Lego Batman, “prepare yourself for some….reading”! The whole list of publications can be found on CHERI Publications page. I don’t recommend you start there. Academic papers represent truth at time of publication, and may no longer be current. 
+In the immortal words of Lego Batman, “prepare yourself for some….reading”! The whole list of publications can be found on the [CHERI Publications](https://www.cl.cam.ac.uk/research/security/ctsrd/cheri/cheri-publications.html) page. I don’t recommend you start there. Academic papers represent truth at time of publication, and may no longer be current. 
 
 I’ve taken to renaming any CHERI related pdf I download, because the names are not descriptive for end users.  
 
 I recommend you go in the approximate following order, using the Architecture document as a reference as you read the other things.
 
-* Warmup, video : Dr. Robert Watson presenting CHERI
-* Warmup, text: CHERI Frequently Asked Questions (FAQ)  
-* Medium: An Introduction to CHERI
-* Medium: CHERI C/C++ Programming Guide (CCPG’s github)
-* Hard: CHERI Instruction-Set Architecture (Version 7), for reference
-* Bonus: CHERI: Notes on the Meltdown and Spectre Attacks for the inevitable questions about hardware attacks
-* Bonus: CheriABI: Enforcing Valid Pointer Provenance and Minimizing Pointer Privilege in the POSIX C Run-time Environment (2019)
-* Bonus: Cornucopia: Temporal Safety for CHERI Heaps (2020)
+* Warmup, video: [Dr. Robert Watson presenting CHERI](https://vimeo.com/362811265)
+* Warmup, text: [CHERI Frequently Asked Questions (FAQ)](https://www.cl.cam.ac.uk/research/security/ctsrd/cheri/cheri-faq.html)
+* Medium: [An Introduction to CHERI](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-941.pdf)
+* Medium: [CHERI C/C++ Programming Guide](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-947.pdf) ([CCPG’s github](https://github.com/CTSRD-CHERI/cheri-c-programming))
+* Hard: [CHERI Instruction-Set Architecture (Version 7)](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-927.pdf), for reference
+* Bonus: [CHERI: Notes on the Meltdown and Spectre Attacks](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-916.pdf) for the inevitable questions about hardware attacks
+* Bonus: [CheriABI: Enforcing Valid Pointer Provenance and Minimizing Pointer Privilege in the POSIX C Run-time Environment](https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/201904-asplos-cheriabi.pdf) (2019)
+* Bonus: [Cornucopia: Temporal Safety for CHERI Heaps](https://www.cl.cam.ac.uk/research/security/ctsrd/pdfs/2020oakland-cornucopia.pdf) (2020)
 
