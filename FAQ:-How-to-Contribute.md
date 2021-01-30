@@ -4,29 +4,29 @@ I have a few suggestions; however, don’t feel limited by them. The team is bur
 
 Some of the eternal suggestions include creating and improving documentation, and expanding test coverage. If you feel your C language mastery is weak, test writing might be a really great way to build that skill up and contribute at the same time.  
 
-Converting popular utilities, libraries, and even full-scale applications to use capabilities would certainly be handy. The first step is to ensure that they work well with CHERI C/C++, which is often straightforward and consists of helping older code better differentiate its integer types from capability types. There are some subtleties, and the CHERI developers will be happy to help out. There is a technical report documenting CHERI C/C++. 
+Converting popular utilities, libraries, and even full-scale applications to use capabilities would certainly be handy. The first step is to ensure that they work well with CHERI C/C++, which is often straightforward and consists of helping older code better differentiate its integer types from capability types. There are some subtleties, and the CHERI developers will be happy to help out. There is a technical report documenting [CHERI C/C++](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-947.pdf). 
 
 ## Sounds awesome! How do I communicate with the community?
 
-I’m so glad you asked! Please join us on the mailing list, slack, and github. The mailing list can be found at https://lists.cam.ac.uk/mailman/listinfo/cl-cheri-discuss and if you are not from Cambridge, please ignore the scary red box and treat it as a normal mailman list. The slack is at cheri-cpu.slack.com and please feel free to explore the channel list. The CHERI main github page is a bit overwhelming with 120+ repositories. The two you’ll probably want to start with are the CheriBSD repository and Cheribuild repository.
+I’m so glad you asked! Please join us on the mailing list, slack, and github. The mailing list can be found at https://lists.cam.ac.uk/mailman/listinfo/cl-cheri-discuss and if you are not from Cambridge, please ignore the scary red box and treat it as a normal mailman list. For real-time chat, there is a [slack instance](cheri-cpu.slack.com), and please feel free to explore the channel list. The [CHERI main github page](https://github.com/CTSRD-CHERI) is a bit overwhelming with 120+ repositories. The two you’ll probably want to start with are the [CheriBSD repository](https://github.com/CTSRD-CHERI/cheribsd) and [Cheribuild repository](https://github.com/CTSRD-CHERI/cheribuild).
 
 ## What tools would be good to know beforehand?
 
 ### QEMU
 
-QEMU is a processor emulator, sometimes classified as a userland hypervisor. Whichever way you slice it, there is a forked version that supports CHERI-MIPS, CHERI-RISC-V, and Morello. The CHERI-RISC-V is the principal focus for development, but Qemu CHERI-MIPS was the stable option until earlier this year.
+[QEMU](https://www.qemu.org/) is a processor emulator, sometimes classified as a userland hypervisor. Whichever way you slice it, there is a forked version that supports CHERI-MIPS, CHERI-RISC-V, and Morello. The [CHERI-RISC-V](https://www.cl.cam.ac.uk/research/security/ctsrd/cheri/cheri-risc-v.html) is the principal focus for development, but Qemu CHERI-MIPS was the stable option until earlier this year.
 
 New users should now start with RISCV invocations. I have both MIPS and RISCV listed where applicable, but you should not use the MIPS without a very good reason.
 
 ### FreeBSD Basics
 
-CheriBSD is based on FreeBSD. Much of the team has extensive FreeBSD experience. I don’t however, and definitely wandered in a few weeds as a result. If you would like to learn more about FreeBSD and how the kernel is structured, there is the FreeBSD Handbook. If you are more of a textbook learner, or would like a more polished survey of the kernel than the Handbook, The Design and Implementation of the FreeBSD Operating System 2nd ed (ACM link,  amz link ) was recommended to me by a long time FreeBSD committer.  Yes, one of the authors is part of CHERI and worked on Capsicum.
+CheriBSD is based on FreeBSD. Much of the team has extensive FreeBSD experience. I don’t however, and definitely wandered in a few weeds as a result. If you would like to learn more about FreeBSD and how the kernel is structured, there is [the FreeBSD Handbook](https://www.freebsd.org/doc/handbook/). If you are more of a textbook learner, or would like a more polished survey of the kernel than the Handbook, The Design and Implementation of the FreeBSD Operating System 2nd ed ([ACM link](https://dl.acm.org/doi/book/10.5555/2659919), [amz link](https://www.amazon.com/gp/product/0321968972/)) was recommended to me by a long time FreeBSD committer.  Yes, one of the authors is part of CHERI and worked on Capsicum.
 
-### C Language 
+### C Language
 
-CheriBSD is primarily written in C and the principal CHERI targets are TCBs (Trusted Computing Bases), which are generally written in C or in something that secretly uses C. As a result, you’ll probably have a more pleasant time if you are conversant with C, and pointers in particular. I tend to have my trusty K&R C book within reach whenever I revisit C. You may want your C reference of choice handy as you read the CHERI C/C++ Programming Guide.  I understand that C is no longer taught as often and C fluency is much less common now, so if this a weak area for you, please be patient with yourself. 
+CheriBSD is primarily written in C and the principal CHERI targets are TCBs (Trusted Computing Bases), which are generally written in C or in something that secretly uses C. As a result, you’ll probably have a more pleasant time if you are conversant with C, and pointers in particular. I tend to have my trusty [K&R C book](https://www.amazon.com/gp/product/0321968972/) within reach whenever I revisit C. You may want your C reference of choice handy as you read the [CHERI C/C++ Programming Guide](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-947.pdf).  I understand that C is no longer taught as often and C fluency is much less common now, so if this a weak area for you, please be patient with yourself. 
 
-If you’re in the mood for a spot of UNIX & C history, consider reading The UNIX time-sharing system, by Dennis M. Ritchie & Ken Thompson (1974) . It may help you understand FreeBSD and C a little better. 
+If you’re in the mood for a spot of UNIX & C history, consider reading [The UNIX time-sharing system, by Dennis M. Ritchie & Ken Thompson (1974)](https://dl.acm.org/doi/10.1145/361011.361061). It may help you understand FreeBSD and C a little better. 
 
 ### Command Line Interface (CLI)
 
@@ -34,4 +34,4 @@ Cheribuild, qemu, and various other bits largely live and run out of your termin
 
 ### Git & Github
 
-As I mentioned earlier, the CHERI main github page is a bit overwhelming. However, the documentation on the build system is very good, Alex has done a stellar job, and can be found on Cheribuild github. If you are interested in CheriBSD, then of course you should also check out the CheriBSD github.
+As I mentioned earlier, the [CHERI main github page](https://github.com/CTSRD-CHERI) is a bit overwhelming. However, the documentation on the build system is very good, Alex has done a stellar job, and can be found on [Cheribuild github](https://github.com/CTSRD-CHERI/cheribuild). If you are interested in CheriBSD, then of course you should also check out the [CheriBSD github](https://github.com/CTSRD-CHERI/cheribsd).
