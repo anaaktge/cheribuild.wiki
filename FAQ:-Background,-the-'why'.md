@@ -23,3 +23,21 @@ CheriBSD is a CHERI-enabled adaptation of the FreeBSD operating system.  CheriBS
 ## Is CheriBSD the same as CheriOS ?
 
 CheriBSD is not the same thing as cheriOS. CheriBSD is a CHERI-fied version of FreeBSD, which was designed long before CHERI, and whose internals may not all be able to benefit from all of CHERI’s features. For example, employing CHERI memory safety seems to work well with the UNIX design and implementation, but using CHERI-based compartmentalization requires greater rethinking of OS software abstractions.  In contrast, CheriOS is a new microkernel built from scratch with CHERI capability hardware in mind. I have not worked with it, however it’s a very intriguing design space. If that interests you, please see the [CheriOS github](https://github.com/CTSRD-CHERI/cherios) page and reach out on the dedicated channel on the CHERI CPU slack.
+
+## here can I find out more?
+
+In the immortal words of Lego Batman, “prepare yourself for some….reading”! The whole list of publications can be found on CHERI Publications page. I don’t recommend you start there. Academic papers represent truth at time of publication, and may no longer be current. 
+
+I’ve taken to renaming any CHERI related pdf I download, because the names are not descriptive for end users.  
+
+I recommend you go in the approximate following order, using the Architecture document as a reference as you read the other things.
+
+* Warmup, video : Dr. Robert Watson presenting CHERI
+* Warmup, text: CHERI Frequently Asked Questions (FAQ)  
+* Medium: An Introduction to CHERI
+* Medium: CHERI C/C++ Programming Guide (CCPG’s github)
+* Hard: CHERI Instruction-Set Architecture (Version 7), for reference
+* Bonus: CHERI: Notes on the Meltdown and Spectre Attacks for the inevitable questions about hardware attacks
+* Bonus: CheriABI: Enforcing Valid Pointer Provenance and Minimizing Pointer Privilege in the POSIX C Run-time Environment (2019)
+* Bonus: Cornucopia: Temporal Safety for CHERI Heaps (2020)
+
