@@ -17,3 +17,66 @@ $ mkdir ~/cheri
 
 $ git clone https://github.com/CTSRD-CHERI/cheribuild ~/cheri/cheribuild
 ```
+
+Can I set up it on Windows?
+
+Well, no not really.  Your best bet is to run the Qemu setup in a VM. The team thinks Cygwin or WSL might work, maybe, but they have never tried it and no one has any plans to either.  Perhaps a place to contribute if you are a Windows programmer?
+
+## How do I start/stop Qemu CheriBSD?
+
+risv (what you should use):
+
+```
+a@a:~$ ~/cheri/cheribuild/cheribuild.py qemu llvm cheribsd-riscv64-purecap disk-image-riscv64-purecap run-riscv64-purecap
+```
+mips (what I used):
+
+```
+a@a:~$ ~/cheri/cheribuild/cheribuild.py qemu llvm cheribsd-mips64-purecap disk-image-mips64-purecap run-mips64-purecap
+```
+(Assuming you have installed Cheribuild from the above section, this will build the development environment and then start the mips version, not the RISC-V one)
+
+Default account is ‘root’ with no password. I’m told this is a tradition from the FreeBSD live boot CD, although I’ve never seen one of these mythical things in person. 😀 I generally run ‘uname -mrs’ after starting CheriBSD for a sanity check, though that’s just me.   
+
+By the way, the cleanest way to exit the whole thing is to run ‘shutdown -p now’ at the CheriBSD terminal prompt. Be advised that it may take a surprisingly long amount of time to shutdown and exit. That’s normal. 
+
+If you don’t care about ruining the disk image or keeping your install stable, i.e. you’re going to rebuild it anyway, “Ctrl-A x” will kill QEMU. I generally don’t do this, however most of the team does. 
+I’ve got it running!
+
+Yay! Congratulations! Do a happy dance, then poke around a bit and explore! 
+
+## How do I test stuff in CheriBSD ?
+
+Cheribuild to the rescue! There’s a ‘–test’ argument to run the existing tests. It’s not as extensive as it could be, but it does exist. For new work, there is still a lot of manual testing by the developer and the reviewer. At this time, there is no formal QA verification, although Alex has been working hard to improve the CI (Continuous Integration) and run Jenkins on master.  
+
+Your test invocation is:    
+```
+a@a:~$ ~/cheri/cheribuild/cheribuild.py qemu llvm cheribsd-riscv64-purecap disk-image-riscv64-purecap run-riscv64-purecap --test
+```
+
+My test invocation was:
+```
+a@a:~$ ~/cheri/cheribuild/cheribuild.py qemu llvm cheribsd-mips64-purecap disk-image-mips64-purecap run-mips64-purecap --test
+```
+
+New stuff lands very frequently, so you may find a clean master breaks. Don’t panic. We’re getting better, and most of the main repositories stage changes through a “dev” branch, though it still happens. If you run into issues with new changes, Speak up! Please!Related to testing, Alfredo has syzkaller, a kernel fuzzer, running regularly.  The ISA(Instruction Set Architecture) and other parts have testing and verification procedures of their own, however my focus is primarily on CheriBSD.
+
+## How do I debug stuff in CheriBSD?
+
+There are 3 flavors of GDB to consider: inside-inside, inside-outside, outside-outside. Inside-inside GDB is cross-compiled, hybrid aware, running in CheriBSD to debug CHERI userspace. inside-outside GDB is a CHERI aware host executable used to debug the CheriBSD kernel with a debug server, such as the one provided by QEMU. Outside-outside GDB is a host process debugging a host executable like QEMU itself. Outside-outside is the least used and most likely not one you’ll reach for often. For the CHERI cases, you’ll want to check out the latest debugging over at Building GDB
+
+For working in the CheriBSD kernel, remote gdb debugging is the way to go. You’ll be looking for the extra flag –wait-for-debugger, wait on cheribuild, then follow the directions it prints for the type of debugging you’d like to do. –wait-for-debugger is most useful for kernel debugging rather than userland debugging.
+
+For me, this tends to be fragile, and you’ll need to be _very_ close attention to the directions that cheribuild spits out for attaching the debugger to the kernel or userland. Very, very close attention. I personally use two terminals side by side when setting it up.  
+
+For working *on* CheriBSD, in userspace, gdb is present, but not built by default. You’ll need to add an extra flag to the starting incantation. Please check the Cheribuild documentation for the latest details. Ultimately you’ll be interested in running gdb-run.sh, which will start a program in GDB and print a backtrace once it stops, which can save a lot of your sanity.
+
+Your (kernel) debugger invocation is: 
+```
+a@a:~$ ./cheri/cheribuild/cheribuild.py qemu llvm cheribsd-riscv64-purecap disk-image-riscv64-purecap run-riscv64-purecap gdb-native --wait-for-debugger
+```
+
+My (kernel) debugger invocation was: 
+```
+a@a:~$ ./cheri/cheribuild/cheribuild.py qemu llvm cheribsd-mips64-purecap disk-image-mips64-purecap run-mips64-purecap gdb-native --wait-for-debugger
+```
